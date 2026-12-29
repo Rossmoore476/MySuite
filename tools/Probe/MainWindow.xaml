@@ -1,0 +1,30 @@
+<Window x:Class="Probe.MainWindow"
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  Title="MySuite Probe">
+  <Window.SystemBackdrop>
+    <MicaBackdrop />
+  </Window.SystemBackdrop>
+  <ScrollViewer>
+    <StackPanel Padding="24" Spacing="16" MaxWidth="900">
+      <TextBlock Text="Windows checklist" Style="{StaticResource TitleTextBlockStyle}" />
+      <TextBlock TextWrapping="Wrap" Text="Do each step, compare it with what should happen, and set the result. Then copy the results into docs/adr/0001-windows-probe.md. Mark pen steps Not tested if you have no pen here." />
+      <StackPanel x:Name="Checks" Spacing="8" />
+      <Button x:Name="CopyResults" Content="Copy results" Style="{StaticResource AccentButtonStyle}" Click="OnCopyResults" />
+      <TextBlock Text="Writing area for step 8" Style="{StaticResource SubtitleTextBlockStyle}" />
+      <Border BorderThickness="1" BorderBrush="{ThemeResource ControlStrokeColorDefaultBrush}" CornerRadius="4">
+        <Canvas x:Name="Paper" Height="180" Background="{ThemeResource LayerFillColorDefaultBrush}" ManipulationMode="None"
+          PointerPressed="OnPaperPressed" PointerMoved="OnPaperMoved" PointerReleased="OnPaperReleased" />
+      </Border>
+      <StackPanel Orientation="Horizontal" Spacing="8">
+        <Button Content="Read my handwriting" Click="OnRecognize" />
+        <Button Content="Clear" Click="OnClearPaper" />
+        <TextBlock x:Name="Recognized" VerticalAlignment="Center" />
+      </StackPanel>
+      <TextBlock Text="Web text area for step 9" Style="{StaticResource SubtitleTextBlockStyle}" />
+      <WebView2 x:Name="Web" Height="180" />
+      <TextBlock Text="What happened" Style="{StaticResource SubtitleTextBlockStyle}" />
+      <TextBlock x:Name="LogText" FontFamily="Consolas" FontSize="12" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+    </StackPanel>
+  </ScrollViewer>
+</Window>

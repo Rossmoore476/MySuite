@@ -1,0 +1,35 @@
+name: release
+
+# Phase 0 has no app to ship yet. This checks that a tag is releasable; the packaging,
+# signing and publishing steps arrive with the first app (MyTasks, step T1).
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+      - name: Tag matches eng/version.props
+        shell: pwsh
+        run: |
+          $version = ([xml](Get-Content eng/version.props)).Project.PropertyGroup.VersionPrefix
+          if ($env:GITHUB_REF_NAME -ne "v$version") {
+            throw "Tag $env:GITHUB_REF_NAME does not match version $version in eng/version.props."
+          }
+      - run: dotnet build mysuite.slnx -c Release
+      - run: dotnet test --solution mysuite.slnx -c Release --no-build
+      - name: There is an app to release
+        shell: pwsh
+        run: |
+          if (-not (Get-ChildItem src -Recurse -Filter *.App.csproj)) {
+            throw 'No app projects exist yet, so there is nothing to release.'
+          }

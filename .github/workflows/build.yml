@@ -1,0 +1,40 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  linux:
+    name: Linux (plain .NET unit tests)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - name: Refuse committed Google clients and tokens
+        run: bash eng/check-secrets.sh
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+      - run: dotnet build mysuite.plain.slnf -c Release
+      - run: dotnet test --solution mysuite.plain.slnf -c Release --no-build
+
+  windows:
+    name: Windows (everything)
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+      - run: dotnet build mysuite.slnx -c Release
+      - run: dotnet test --solution mysuite.slnx -c Release --no-build

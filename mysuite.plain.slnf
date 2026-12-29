@@ -1,0 +1,16 @@
+{
+  "solution": {
+    "path": "mysuite.slnx",
+    "projects": [
+      "src/Shared/MySuite.Core/MySuite.Core.csproj",
+      "src/Shared/MySuite.Google/MySuite.Google.csproj",
+      "src/Shared/MySuite.Links/MySuite.Links.csproj",
+      "src/Shared/MySuite.Storage/MySuite.Storage.csproj",
+      "src/Shared/MySuite.Sync/MySuite.Sync.csproj",
+      "tests/MySuite.Core.Tests/MySuite.Core.Tests.csproj",
+      "tests/MySuite.Google.Tests/MySuite.Google.Tests.csproj",
+      "tests/MySuite.Storage.Tests/MySuite.Storage.Tests.csproj",
+      "tests/MySuite.Sync.Tests/MySuite.Sync.Tests.csproj"
+    ]
+  }
+}

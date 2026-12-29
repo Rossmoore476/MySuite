@@ -424,3 +424,10 @@ FodyWeavers.xsd
 
 # Official VS Code C# Dev Kit Extension exclusion
 #*.lscache
+
+# MySuite: Google client files, sign-in tokens and signing certificates never go in the repo
+client_secret*.json
+*.apps.googleusercontent.com.json
+google-client*.json
+accounts/*.bin
+*.cer

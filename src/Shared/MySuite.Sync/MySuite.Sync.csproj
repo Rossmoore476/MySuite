@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>$(PlainTfm)</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../MySuite.Core/MySuite.Core.csproj" />
+    <ProjectReference Include="../MySuite.Storage/MySuite.Storage.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="MySuite.Sync.Tests" />
+  </ItemGroup>
+</Project>

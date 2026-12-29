@@ -1,0 +1,21 @@
+<Solution>
+  <Folder Name="/src/Shared/">
+    <Project Path="src/Shared/MySuite.Core/MySuite.Core.csproj" />
+    <Project Path="src/Shared/MySuite.Google/MySuite.Google.csproj" />
+    <Project Path="src/Shared/MySuite.Links/MySuite.Links.csproj" />
+    <Project Path="src/Shared/MySuite.Storage/MySuite.Storage.csproj" />
+    <Project Path="src/Shared/MySuite.Sync/MySuite.Sync.csproj" />
+    <Project Path="src/Shared/MySuite.UI/MySuite.UI.csproj" />
+    <Project Path="src/Shared/MySuite.Windows/MySuite.Windows.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/MySuite.Core.Tests/MySuite.Core.Tests.csproj" />
+    <Project Path="tests/MySuite.Google.Tests/MySuite.Google.Tests.csproj" />
+    <Project Path="tests/MySuite.Storage.Tests/MySuite.Storage.Tests.csproj" />
+    <Project Path="tests/MySuite.Sync.Tests/MySuite.Sync.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/Probe/Probe.csproj" />
+    <Project Path="tools/SignInCheck/SignInCheck.csproj" />
+  </Folder>
+</Solution>
