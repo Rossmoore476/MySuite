@@ -8,7 +8,7 @@
     <PackageVersion Include="H.NotifyIcon.WinUI" Version="2.4.1" />
   </ItemGroup>
   <ItemGroup Label="Data and network">
-    <PackageVersion Include="Microsoft.Data.Sqlite" Version="10.0.16" />
+    <PackageVersion Include="Microsoft.Data.Sqlite" Version="11.0.1" />
     <PackageVersion Include="System.Security.Cryptography.ProtectedData" Version="11.0.1" />
     <PackageVersion Include="Microsoft.Extensions.Http.Resilience" Version="11.1.0" />
   </ItemGroup>
